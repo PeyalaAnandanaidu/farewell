@@ -7,26 +7,35 @@ import {
   LayoutDashboard, Bell, Images, Heart, Calendar, 
   BookOpen, Trophy, ChevronRight
 } from "lucide-react";
-import Countdown from "@/components/Countdown";
 import MemoryWall from "@/components/MemoryWall";
 import GalleryPreview from "@/components/GalleryPreview";
-import VotingCard from "@/components/VotingCard";
+import PaymentsDashboard from "@/components/PaymentsDashboard";
 import AnnouncementCard from "@/components/AnnouncementCard";
 import EventCard from "@/components/EventCard";
 import Footer from "@/components/Footer";
-import { useFarewellStore } from "@/store/useStore";
+import { useEffect } from "react";
 
 const tabs = [
   { id: "home", label: "Overview", icon: LayoutDashboard },
-  { id: "events", label: "Schedule", icon: Calendar },
+  { id: "events", label: "Pre-events", icon: Calendar },
   { id: "gallery", label: "Gallery", icon: Images },
   { id: "memories", label: "Memories", icon: BookOpen },
-  { id: "voting", label: "Voting", icon: Trophy },
+  { id: "payments", label: "Payments", icon: Trophy },
 ];
 
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState("home");
-  const { announcements, votes, events } = useFarewellStore();
+  const [announcements, setAnnouncements] = useState<any[]>([]);
+  const [events, setEvents] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch('/api/announcements').then(res => res.json()).then(data => {
+      if(data.success) setAnnouncements(data.data);
+    });
+    fetch('/api/events').then(res => res.json()).then(data => {
+      if(data.success) setEvents(data.data);
+    });
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#0a0a0f] pt-24">
@@ -45,7 +54,7 @@ export default function DashboardPage() {
               <p className="text-white/50 mt-1">Farewell 2026 — Welcome, Batchmate! 🎓</p>
             </div>
             <div className="glass border border-white/10 rounded-xl px-4 py-2 text-sm text-white/60">
-              March 2026 • NIT Warangal
+            Farewell 2026 · RGUKT RK-VALLEY
             </div>
           </motion.div>
 
@@ -109,9 +118,6 @@ export default function DashboardPage() {
                   ))}
                 </div>
 
-                {/* Countdown */}
-                <Countdown />
-
                 {/* Announcements */}
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -123,7 +129,7 @@ export default function DashboardPage() {
                   </div>
                   <div className="space-y-3">
                     {announcements.map((ann, i) => (
-                      <AnnouncementCard key={ann.id} announcement={ann} index={i} />
+                      <AnnouncementCard key={ann._id} announcement={ann} index={i} />
                     ))}
                   </div>
                 </div>
@@ -134,11 +140,11 @@ export default function DashboardPage() {
               <div>
                 <h2 className="font-heading font-bold text-2xl mb-6 flex items-center gap-2">
                   <Calendar size={20} className="text-purple-400" />
-                  Farewell Schedule
+                  Pre-events Schedule
                 </h2>
                 <div className="grid gap-4">
                   {events.map((event, i) => (
-                    <EventCard key={event.id} event={event} index={i} />
+                    <EventCard key={event._id} event={event} index={i} />
                   ))}
                 </div>
               </div>
@@ -148,18 +154,13 @@ export default function DashboardPage() {
 
             {activeTab === "memories" && <MemoryWall />}
 
-            {activeTab === "voting" && (
+            {activeTab === "payments" && (
               <div>
-                <h2 className="font-heading font-bold text-2xl mb-2 flex items-center gap-2">
+                <h2 className="font-heading font-bold text-2xl mb-8 flex items-center gap-2">
                   <Trophy size={20} className="text-yellow-400" />
-                  Farewell Voting
+                  Payments Tracker
                 </h2>
-                <p className="text-white/50 text-sm mb-8">Cast your votes for the Class of 2026 awards. You can only vote once per category.</p>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {votes.map((category) => (
-                    <VotingCard key={category.id} category={category} />
-                  ))}
-                </div>
+                <PaymentsDashboard />
               </div>
             )}
           </motion.div>

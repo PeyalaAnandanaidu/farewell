@@ -132,3 +132,20 @@ html {
 .selected-vote {
   animation: pulse-glow 2s ease-in-out infinite;
 }
+
+/* Right-to-left moving gradient text */
+.moving-gradient-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+  font-family: "Poppins", var(--font-heading, "Inter"), sans-serif;
+  background: linear-gradient(to left, #8b5cf6, #ec4899, #06b6d4, #8b5cf6, #ec4899);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: bg-move-rtl 8s linear infinite;
+}
+
+@keyframes bg-move-rtl {
+  0% { background-position: 200% center; }
+  100% { background-position: 0% center; }
+}

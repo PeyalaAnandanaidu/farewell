@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { events } from "@/data/events";
 
 export default function Timeline() {
+
   return (
     <section id="events" className="py-24 px-4">
       <div className="max-w-4xl mx-auto">
@@ -15,12 +16,11 @@ export default function Timeline() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="text-sm font-medium text-pink-400 uppercase tracking-widest">Schedule</span>
           <h2 className="text-4xl md:text-5xl font-heading font-bold mt-2">
-            Event <span className="gradient-text">Timeline</span>
+            Event <span className="gradient-text"> FLOW</span>
           </h2>
           <p className="text-white/50 mt-4 max-w-lg mx-auto">
-            Six days of unforgettable experiences, from welcome ceremonies to the grand farewell.
+            Five days of unforgettable experiences, from welcome ceremonies to the grand farewell.
           </p>
         </motion.div>
 
@@ -62,20 +62,17 @@ export default function Timeline() {
                   >
                     <div className="flex items-start gap-3">
                       <div
-                        className={cn(
-                          "w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0 bg-gradient-to-br",
-                          event.color,
-                          "bg-opacity-20"
-                        )}
+                        className="w-16 h-16 rounded-xl flex items-center justify-center shrink-0 bg-white/5 border border-white/10 overflow-hidden"
                       >
-                        {event.icon}
+                        <img 
+                          src={event.imageUrl || "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80"} 
+                          alt={event.title}
+                          className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-300"
+                        />
                       </div>
                       <div className="flex-1 min-w-0">
                         <span
-                          className={cn(
-                            "text-xs font-medium uppercase tracking-wider px-2 py-0.5 rounded-full bg-gradient-to-r text-white",
-                            event.color
-                          )}
+                          className="text-xs font-medium uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-white"
                         >
                           {event.category}
                         </span>

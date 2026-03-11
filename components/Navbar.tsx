@@ -9,9 +9,10 @@ import { cn } from "@/lib/utils";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Events", href: "/#events" },
-  { label: "Gallery", href: "/#gallery" },
-  { label: "Memories", href: "/#memories" },
+  { label: "Flow", href: "#events" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Memories", href: "#memories" },
+  { label: "Coordinators", href: "/coordinators" },
   { label: "Dashboard", href: "/dashboard" },
   { label: "Admin", href: "/admin" },
 ];
@@ -86,19 +87,49 @@ export default function Navbar() {
               transition={{ duration: 0.2 }}
               className="mt-2 glass rounded-2xl border border-white/10 overflow-hidden"
             >
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={cn(
-                    "block px-5 py-3 text-sm font-medium transition-colors hover:bg-white/10",
-                    pathname === link.href ? "text-purple-400" : "text-white/70"
-                  )}
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const isHash = link.href.startsWith("#");
+                const isActive = isHash ? false : pathname === link.href;
+
+                const baseClasses = cn(
+                  "block px-5 py-3 text-sm font-medium transition-colors hover:bg-white/10",
+                  isActive ? "text-purple-400" : "text-white/70"
+                );
+
+                if (isHash && pathname === "/") {
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setMenuOpen(false);
+                        const el = document.querySelector(link.href);
+                        if (el) {
+                          window.scrollTo({
+                            top: el.getBoundingClientRect().top + window.scrollY - 80,
+                            behavior: "smooth"
+                          });
+                        }
+                      }}
+                      className={baseClasses}
+                    >
+                      {link.label}
+                    </a>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={link.href}
+                    href={isHash ? `/${link.href}` : link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={baseClasses}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
             </motion.div>
           )}
         </AnimatePresence>
@@ -108,10 +139,16 @@ export default function Navbar() {
 }
 
 function NavLink({ href, label, pathname }: { href: string; label: string; pathname: string }) {
-  const isActive = pathname === href || (href !== "/" && pathname.startsWith(href));
+  const isHash = href.startsWith("#");
+  const isActive = isHash ? false : (pathname === href || (href !== "/" && pathname.startsWith(href)));
 
-  return (
-    <Link href={href} className="relative group px-3 py-1.5">
+  const linkProps = {
+    href: isHash ? (pathname === "/" ? href : `/${href}`) : href,
+    className: "relative group px-3 py-1.5 inline-block"
+  };
+
+  const InnerContent = (
+    <>
       <span
         className={cn(
           "text-sm font-medium transition-colors duration-200 relative z-10",
@@ -123,7 +160,7 @@ function NavLink({ href, label, pathname }: { href: string; label: string; pathn
       {/* Hover background */}
       <motion.div
         className="absolute inset-0 rounded-full bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-        layoutId="nav-hover"
+        layoutId={`nav-hover-${label}`}
       />
       {/* Active indicator */}
       {isActive && (
@@ -132,6 +169,25 @@ function NavLink({ href, label, pathname }: { href: string; label: string; pathn
           className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-purple-400"
         />
       )}
-    </Link>
+    </>
   );
+
+  if (isHash && pathname === "/") {
+    return (
+      <a {...linkProps} onClick={(e) => {
+        e.preventDefault();
+        const el = document.querySelector(href);
+        if (el) {
+          window.scrollTo({
+            top: el.getBoundingClientRect().top + window.scrollY - 80,
+            behavior: "smooth"
+          });
+        }
+      }}>
+        {InnerContent}
+      </a>
+    );
+  }
+
+  return <Link {...linkProps}>{InnerContent}</Link>;
 }

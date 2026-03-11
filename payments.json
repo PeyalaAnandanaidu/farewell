@@ -1,0 +1,94 @@
+{
+  "students": [
+    {
+      "id": "R230390",
+      "name": "SHAIK ANSARI",
+      "year": "E1",
+      "section": "A",
+      "amount": 1400,
+      "paymentMethod": "Online",
+      "foodType": "Non Veg",
+      "verifiedBy": null
+    },
+    {
+      "id": "R230359",
+      "name": "CHAKALI RAJESWARI",
+      "year": "E1",
+      "section": "A",
+      "amount": 0,
+      "paymentMethod": "Pending",
+      "foodType": "Veg",
+      "verifiedBy": null
+    },
+    {
+      "id": "R230781",
+      "name": "CHINTHA SRAVANI",
+      "year": "E1",
+      "section": "A",
+      "amount": 1400,
+      "paymentMethod": "Offline",
+      "foodType": "Veg",
+      "verifiedBy": "Admin User"
+    },
+    {
+      "id": "O230700",
+      "name": "GADAGOTI SHREYA",
+      "year": "E1",
+      "section": "A",
+      "amount": 1400,
+      "paymentMethod": "Online",
+      "foodType": "Veg",
+      "verifiedBy": null
+    },
+    {
+      "id": "R230622",
+      "name": "KOTHAMEKALA RUSHITHA",
+      "year": "E1",
+      "section": "B",
+      "amount": 1400,
+      "paymentMethod": "Online",
+      "foodType": "Veg",
+      "verifiedBy": "Admin User"
+    },
+    {
+      "id": "R230591",
+      "name": "NAKKA TEJASWINI",
+      "year": "E2",
+      "section": "A",
+      "amount": 0,
+      "paymentMethod": "Pending",
+      "foodType": "Veg",
+      "verifiedBy": null
+    },
+    {
+      "id": "R230769",
+      "name": "LEPAKSHI REDDY",
+      "year": "E2",
+      "section": "B",
+      "amount": 1400,
+      "paymentMethod": "Offline",
+      "foodType": "Non Veg",
+      "verifiedBy": null
+    },
+    {
+      "id": "1",
+      "name": "John Doe",
+      "year": "E3",
+      "section": "C",
+      "amount": 1400,
+      "paymentMethod": "Online",
+      "foodType": "Non Veg",
+      "verifiedBy": "Admin"
+    },
+    {
+      "id": "2",
+      "name": "Jane Smith",
+      "year": "E4",
+      "section": "D",
+      "amount": 0,
+      "paymentMethod": "Pending",
+      "foodType": "Veg",
+      "verifiedBy": null
+    }
+  ]
+}

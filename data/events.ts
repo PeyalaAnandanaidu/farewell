@@ -6,8 +6,8 @@ export interface Event {
   time: string;
   venue: string;
   category: "cultural" | "sports" | "ceremony" | "social";
-  icon: string;
-  color: string;
+  imageUrl?: string;
+  coordinators?: { name: string; phone: string }[];
 }
 
 export const events: Event[] = [
@@ -19,8 +19,8 @@ export const events: Event[] = [
     time: "10:00 AM",
     venue: "Main Auditorium",
     category: "ceremony",
-    icon: "🎭",
-    color: "from-purple-500 to-violet-600",
+    imageUrl: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&q=80",
+    coordinators: [{ name: "Anand", phone: "+91 9876543210" }],
   },
   {
     id: "2",
@@ -30,8 +30,8 @@ export const events: Event[] = [
     time: "5:00 PM",
     venue: "Open Air Theatre",
     category: "cultural",
-    icon: "🎵",
-    color: "from-pink-500 to-rose-600",
+    imageUrl: "https://images.unsplash.com/photo-1540039155732-68c380fdbf4a?w=800&q=80",
+    coordinators: [{ name: "Anand", phone: "+91 9876543210" }],
   },
   {
     id: "3",
@@ -41,8 +41,8 @@ export const events: Event[] = [
     time: "7:00 AM",
     venue: "College Grounds",
     category: "sports",
-    icon: "⚽",
-    color: "from-cyan-500 to-blue-600",
+    imageUrl: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&q=80",
+    coordinators: [{ name: "Anand", phone: "+91 9876543210" }],
   },
   {
     id: "4",
@@ -52,8 +52,8 @@ export const events: Event[] = [
     time: "7:00 PM",
     venue: "Main Auditorium",
     category: "ceremony",
-    icon: "🌙",
-    color: "from-indigo-500 to-purple-600",
+    imageUrl: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80",
+    coordinators: [{ name: "Anand", phone: "+91 9876543210" }],
   },
   {
     id: "5",
@@ -63,8 +63,8 @@ export const events: Event[] = [
     time: "8:00 PM",
     venue: "College Lawn",
     category: "social",
-    icon: "🎉",
-    color: "from-yellow-500 to-orange-600",
+    imageUrl: "https://images.unsplash.com/photo-1574406280735-351fc1a7c5e0?w=800&q=80",
+    coordinators: [{ name: "Anand", phone: "+91 9876543210" }],
   },
   {
     id: "6",
@@ -74,8 +74,8 @@ export const events: Event[] = [
     time: "9:00 AM",
     venue: "Main Auditorium",
     category: "ceremony",
-    icon: "🎓",
-    color: "from-emerald-500 to-teal-600",
+    imageUrl: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80",
+    coordinators: [{ name: "Anand", phone: "+91 9876543210" }],
   },
 ];
 

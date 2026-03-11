@@ -1,13 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { X, ZoomIn } from "lucide-react";
-import { galleryImages } from "@/data/gallery";
 
 export default function GalleryPreview() {
-  const [selected, setSelected] = useState<(typeof galleryImages)[0] | null>(null);
+  const [photos, setPhotos] = useState<any[]>([]);
+  const [selected, setSelected] = useState<any | null>(null);
+
+  useEffect(() => {
+    fetch('/api/photos').then(res => res.json()).then(data => {
+      if(data.success) setPhotos(data.data);
+    });
+  }, []);
 
   return (
     <section id="gallery" className="py-24 px-4">
@@ -28,9 +34,9 @@ export default function GalleryPreview() {
         </motion.div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {galleryImages.map((img, i) => (
+          {photos.map((img, i) => (
             <motion.div
-              key={img.id}
+              key={img._id}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -43,19 +49,19 @@ export default function GalleryPreview() {
               style={{ height: i === 0 || i === 4 ? "400px" : "200px" }}
             >
               <img
-                src={img.src}
-                alt={img.alt}
+                src={img.imageUrl}
+                alt={img.description || "Gallery Photo"}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
                 <div className="flex items-center gap-2 text-white">
                   <ZoomIn size={16} />
-                  <span className="text-sm font-medium">{img.alt}</span>
+                  <span className="text-sm font-medium">{img.description || "Gallery Event"}</span>
                 </div>
               </div>
               <div className="absolute top-3 right-3 glass rounded-full px-2 py-1 text-xs text-white/70 opacity-0 group-hover:opacity-100 transition-opacity">
-                {img.year}
+                {img.date || ""}
               </div>
             </motion.div>
           ))}
@@ -80,8 +86,8 @@ export default function GalleryPreview() {
                 onClick={(e) => e.stopPropagation()}
               >
                 <img
-                  src={selected.src.replace("w=600", "w=1200")}
-                  alt={selected.alt}
+                  src={selected.imageUrl}
+                  alt={selected.description}
                   className="w-full rounded-2xl object-cover max-h-[80vh]"
                 />
                 <button
@@ -91,8 +97,8 @@ export default function GalleryPreview() {
                   <X size={20} />
                 </button>
                 <div className="glass rounded-xl p-3 mt-3 flex justify-between items-center">
-                  <span className="text-white font-medium">{selected.alt}</span>
-                  <span className="text-white/50 text-sm">{selected.year} • {selected.category}</span>
+                  <span className="text-white font-medium">{selected.description || "Photo"}</span>
+                  <span className="text-white/50 text-sm">{selected.date || ""} • {selected.uploadedBy || "Admin"}</span>
                 </div>
               </motion.div>
             </motion.div>

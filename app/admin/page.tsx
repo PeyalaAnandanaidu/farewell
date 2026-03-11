@@ -57,7 +57,7 @@ export default function AdminLoginPage() {
               <GraduationCap size={30} className="text-white" />
             </motion.div>
             <h1 className="font-heading font-black text-2xl gradient-text">Admin Portal</h1>
-            <p className="text-white/40 text-sm mt-1">Farewell 2026 · NIT Warangal</p>
+            <p className="text-white/40 text-sm mt-1">Farewell 2026 · RGUKT RK-VALLEY</p>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
@@ -70,9 +70,8 @@ export default function AdminLoginPage() {
                   {...register("email")}
                   type="email"
                   placeholder="admin@college.ac.in"
-                  className={`w-full glass border rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-white/30 outline-none transition-colors ${
-                    errors.email ? "border-red-500/60" : "border-white/10 focus:border-purple-500/60"
-                  }`}
+                  className={`w-full glass border rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-white/30 outline-none transition-colors ${errors.email ? "border-red-500/60" : "border-white/10 focus:border-purple-500/60"
+                    }`}
                 />
               </div>
               {errors.email && (
@@ -89,9 +88,8 @@ export default function AdminLoginPage() {
                   {...register("password")}
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••"
-                  className={`w-full glass border rounded-xl pl-11 pr-12 py-3 text-sm text-white placeholder-white/30 outline-none transition-colors ${
-                    errors.password ? "border-red-500/60" : "border-white/10 focus:border-purple-500/60"
-                  }`}
+                  className={`w-full glass border rounded-xl pl-11 pr-12 py-3 text-sm text-white placeholder-white/30 outline-none transition-colors ${errors.password ? "border-red-500/60" : "border-white/10 focus:border-purple-500/60"
+                    }`}
                 />
                 <button
                   type="button"

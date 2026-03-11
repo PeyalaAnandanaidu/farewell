@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Clock } from "lucide-react";
 
-const FAREWELL_DATE = new Date("2026-03-25T09:00:00+05:30");
+const FAREWELL_DATE = new Date("2026-04-02T09:00:00+05:30");
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -54,7 +54,7 @@ export default function Countdown() {
           <h2 className="text-4xl md:text-5xl font-heading font-bold mb-3">
             The Grand <span className="gradient-text">Farewell</span>
           </h2>
-          <p className="text-white/50 mb-12 text-lg">March 25, 2026 • Main Auditorium</p>
+          <p className="text-white/50 mb-12 text-lg">APRIL 02, 2026 • STUDENT ACTIVITY CENTER</p>
         </motion.div>
 
         <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
@@ -87,18 +87,7 @@ export default function Countdown() {
           <style>{`.countdown-sep { font-size: 3rem; font-weight: 900; color: rgba(139,92,246,0.6); }`}</style>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.8 }}
-          className="mt-12 glass border border-white/10 rounded-2xl p-6 max-w-lg mx-auto"
-        >
-          <p className="text-white/70 text-sm leading-relaxed">
-            🎓 Join us for the most memorable evening of your college journey. 
-            Every second brings us closer to a beautiful goodbye and an exciting new beginning.
-          </p>
-        </motion.div>
+        
       </div>
     </section>
   );

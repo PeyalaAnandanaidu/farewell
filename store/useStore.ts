@@ -29,51 +29,12 @@ interface FarewellStore {
   gallery: GalleryImage[];
   addPhoto: (photo: Omit<GalleryImage, "id">) => void;
 
-  // Voting
-  votes: VoteCategory[];
-  castVote: (categoryId: string, candidateId: string) => void;
-  votedCategories: string[];
-
   // Admin
   isAdminAuthenticated: boolean;
   setAdminAuthenticated: (val: boolean) => void;
 }
 
-const initialVotes: VoteCategory[] = [
-  {
-    id: "best-friend",
-    title: "Best Friend",
-    emoji: "💜",
-    candidates: [
-      { id: "1", name: "Arjun Sharma", branch: "CS", votes: 47 },
-      { id: "2", name: "Priya Nair", branch: "ECE", votes: 52 },
-      { id: "3", name: "Sneha Patel", branch: "Civil", votes: 38 },
-      { id: "4", name: "Rahul Verma", branch: "ME", votes: 29 },
-    ],
-  },
-  {
-    id: "best-smile",
-    title: "Best Smile",
-    emoji: "😊",
-    candidates: [
-      { id: "1", name: "Ananya Mishra", branch: "CS", votes: 61 },
-      { id: "2", name: "Kiran Reddy", branch: "IT", votes: 44 },
-      { id: "3", name: "Deepika Rao", branch: "CS", votes: 55 },
-      { id: "4", name: "Arun Kumar", branch: "ME", votes: 33 },
-    ],
-  },
-  {
-    id: "most-talented",
-    title: "Most Talented",
-    emoji: "⭐",
-    candidates: [
-      { id: "1", name: "Rahul Verma", branch: "ME", votes: 58 },
-      { id: "2", name: "Sneha Patel", branch: "Civil", votes: 67 },
-      { id: "3", name: "Arjun Sharma", branch: "CS", votes: 43 },
-      { id: "4", name: "Priya Nair", branch: "ECE", votes: 39 },
-    ],
-  },
-];
+// Removed initial votes array definition
 
 export const useFarewellStore = create<FarewellStore>((set) => ({
   memories: initialMemories,
@@ -120,27 +81,7 @@ export const useFarewellStore = create<FarewellStore>((set) => ({
     set((state) => ({
       gallery: [{ ...photo, id: Date.now().toString() }, ...state.gallery],
     })),
-
-  votes: initialVotes,
-  votedCategories: [],
-  castVote: (categoryId, candidateId) =>
-    set((state) => {
-      if (state.votedCategories.includes(categoryId)) return state;
-      return {
-        votedCategories: [...state.votedCategories, categoryId],
-        votes: state.votes.map((cat) =>
-          cat.id === categoryId
-            ? {
-                ...cat,
-                candidates: cat.candidates.map((c) =>
-                  c.id === candidateId ? { ...c, votes: c.votes + 1 } : c
-                ),
-              }
-            : cat
-        ),
-      };
-    }),
-
+  // Admin Auth logic
   isAdminAuthenticated: false,
   setAdminAuthenticated: (val) => set({ isAdminAuthenticated: val }),
 }));

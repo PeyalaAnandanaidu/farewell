@@ -1,28 +1,60 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Plus, Send } from "lucide-react";
-import { useFarewellStore } from "@/store/useStore";
-import { memories as initialMemories } from "@/data/memories";
-
 export default function MemoryWall() {
-  const { memories, addMemory, likeMemory } = useFarewellStore();
+  const [memories, setMemories] = useState<any[]>([]);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ name: "", branch: "", rollNo: "", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const fetchMemories = async () => {
+    try {
+      const res = await fetch('/api/memories');
+      const data = await res.json();
+      if (data.success) {
+        setMemories(data.data);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  useEffect(() => {
+    fetchMemories();
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.message) return;
-    addMemory({
-      name: form.name,
-      branch: form.branch,
-      rollNo: form.rollNo,
-      message: form.message,
-      avatar: form.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2),
-    });
-    setForm({ name: "", branch: "", rollNo: "", message: "" });
-    setShowForm(false);
+    setIsSubmitting(true);
+    
+    try {
+      const payload = {
+        name: form.name,
+        branch: form.branch,
+        rollNo: form.rollNo,
+        message: form.message,
+        avatar: form.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2),
+      };
+      
+      const res = await fetch('/api/memories', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      
+      if (res.ok) {
+        setForm({ name: "", branch: "", rollNo: "", message: "" });
+        setShowForm(false);
+        fetchMemories(); // Refresh list immediately
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const avatarColors = [
@@ -105,9 +137,9 @@ export default function MemoryWall() {
                   className="glass border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-purple-500/60 transition-colors w-full resize-none mb-4"
                 />
                 <div className="flex gap-3">
-                  <button type="submit" className="btn-primary flex items-center gap-2 flex-1 justify-center">
+                  <button type="submit" disabled={isSubmitting} className="btn-primary flex items-center gap-2 flex-1 justify-center disabled:opacity-50">
                     <Send size={16} />
-                    Post Message
+                    {isSubmitting ? "Posting..." : "Post Message"}
                   </button>
                   <button
                     type="button"
@@ -126,7 +158,7 @@ export default function MemoryWall() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {memories.map((memory, i) => (
             <motion.div
-              key={memory.id}
+              key={memory._id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -150,15 +182,7 @@ export default function MemoryWall() {
               </p>
               <div className="flex items-center justify-between mt-4 pt-4 border-t border-white/10">
                 <span className="text-xs text-white/30">{memory.date}</span>
-                <motion.button
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                  onClick={() => likeMemory(memory.id)}
-                  className="flex items-center gap-1.5 text-xs text-white/50 hover:text-pink-400 transition-colors"
-                >
-                  <Heart size={14} fill={memory.likes > 5 ? "currentColor" : "none"} />
-                  <span>{memory.likes}</span>
-                </motion.button>
+                
               </div>
             </motion.div>
           ))}
